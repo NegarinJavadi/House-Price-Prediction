@@ -1,0 +1,91 @@
+============================================================
+Step 1: Downloading dataset
+============================================================
+Dataset saved in: data/housing.csv
+Dataset shape: (20640, 9)
+
+============================================================
+Step 2: Exploratory data analysis
+============================================================
+
+First five rows:
+   MedInc  HouseAge  AveRooms  AveBedrms  Population  AveOccup  Latitude  Longitude  target_price
+0  8.3252      41.0  6.984127   1.023810       322.0  2.555556     37.88    -122.23         4.526
+1  8.3014      21.0  6.238137   0.971880      2401.0  2.109842     37.86    -122.22         3.585
+2  7.2574      52.0  8.288136   1.073446       496.0  2.802260     37.85    -122.24         3.521
+3  5.6431      52.0  5.817352   1.073059       558.0  2.547945     37.85    -122.25         3.413
+4  3.8462      52.0  6.281853   1.081081       565.0  2.181467     37.85    -122.25         3.422
+
+Dataset shape:
+(20640, 9)
+
+Column information:
+<class 'pandas.DataFrame'>
+RangeIndex: 20640 entries, 0 to 20639
+Data columns (total 9 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   MedInc        20640 non-null  float64
+ 1   HouseAge      20640 non-null  float64
+ 2   AveRooms      20640 non-null  float64
+ 3   AveBedrms     20640 non-null  float64
+ 4   Population    20640 non-null  float64
+ 5   AveOccup      20640 non-null  float64
+ 6   Latitude      20640 non-null  float64
+ 7   Longitude     20640 non-null  float64
+ 8   target_price  20640 non-null  float64
+dtypes: float64(9)
+memory usage: 1.4 MB
+
+Statistical summary:
+             MedInc      HouseAge      AveRooms  ...      Latitude     Longitude  target_price
+count  20640.000000  20640.000000  20640.000000  ...  20640.000000  20640.000000  20640.000000
+mean       3.870671     28.639486      5.429000  ...     35.631861   -119.569704      2.068558
+std        1.899822     12.585558      2.474173  ...      2.135952      2.003532      1.153956
+min        0.499900      1.000000      0.846154  ...     32.540000   -124.350000      0.149990
+25%        2.563400     18.000000      4.440716  ...     33.930000   -121.800000      1.196000
+50%        3.534800     29.000000      5.229129  ...     34.260000   -118.490000      1.797000
+75%        4.743250     37.000000      6.052381  ...     37.710000   -118.010000      2.647250
+max       15.000100     52.000000    141.909091  ...     41.950000   -114.310000      5.000010
+
+[8 rows x 9 columns]
+
+Missing values:
+MedInc          0
+HouseAge        0
+AveRooms        0
+AveBedrms       0
+Population      0
+AveOccup        0
+Latitude        0
+Longitude       0
+target_price    0
+dtype: int64
+
+Duplicate rows:
+0
+Target distribution saved in: reports/figures/target_distribution.png
+Correlation matrix saved in: reports/figures/correlation_matrix.png
+
+============================================================
+Step 3: Training models
+============================================================
+Training linear_regression...
+Model saved in: models/linear_regression.pkl
+Training random_forest...
+Model saved in: models/random_forest.pkl
+
+============================================================
+Step 4: Evaluating models
+============================================================
+Prediction chart saved in: reports/figures/linear_regression_actual_vs_predicted.png
+Prediction chart saved in: reports/figures/random_forest_actual_vs_predicted.png
+
+Model comparison:
+               model       MAE      RMSE        R2
+0  linear_regression  0.503022  0.695842  0.630500
+1      random_forest  0.327735  0.504240  0.805971
+
+Results saved in: reports/model_results.csv
+
+Project completed successfully.
