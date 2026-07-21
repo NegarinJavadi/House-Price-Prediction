@@ -1,44 +1,29 @@
-House Price Prediction:
+# House Price Prediction
 
-A simple Machine Learning project that predicts house prices using the California Housing dataset.
+A small machine learning project that predicts California house prices. It downloads and explores the California Housing dataset, then trains Linear Regression and Random Forest models.
 
-Run the Project:
+## Setup
 
-python main.py
+From this folder, run:
 
-This will:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-1. Download the dataset
-2. Analyze the data
-3. Preprocess the data
-4. Train the models
-5. Evaluate the models
-6. Save the trained models
+## Run
 
-Train Only:
+```bash
+PYTHONPATH=.. python main.py
+```
 
-python -m src.train
+This downloads the data, creates a few charts, trains both models, and saves the results in `models/` and `reports/`.
 
-Evaluate Models:
+To predict a price with the trained Random Forest model:
 
-python -m src.evaluate
+```bash
+PYTHONPATH=.. python -m src.predict
+```
 
-Predict a New House Price:
-
-python -m src.predict
-
-Models:
-This project trains two regression models;
-
-* Linear Regression
-* Random Forest Regressor
-
-Evaluation Metrics:
-The models are evaluated using;
-
-* MAE (Mean Absolute Error)
-* RMSE (Root Mean Squared Error)
-* R² Score
-
-
-
+The models are compared using MAE, RMSE, and R². In the saved results, Random Forest performs best with an R² score of about `0.81`.
